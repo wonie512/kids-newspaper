@@ -390,6 +390,57 @@ body {
   text-decoration: none;
 }
 
+/* Page 1 static news cards: photo wrapped in a build-time <a href> link */
+.static-news {
+  display: none;
+}
+.g-high { display: none; }
+body[data-grade="high"] .g-low { display: none; }
+body[data-grade="high"] .g-high { display: block; }
+.news-photo-link {
+  position: relative;
+  display: block;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  margin-bottom: 8px;
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.news-photo-link:active { transform: scale(0.99); }
+.news-photo-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.news-photo-link .news-img {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  background: var(--surface-alt);
+}
+.photo-link-cue {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(28, 25, 23, 0.82);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
 /* Page 2: Practice boxes & canvas */
 .big-word {
   font-family: var(--font-title);
@@ -875,13 +926,13 @@ body {
 
   <main id="content"></main>
 
-  <section class="static-links" data-issue-idx="0" data-page="1" style="display:none;" aria-label="원문 기사 바로가기"><div class="sl-head">원문 기사 바로가기</div><a class="static-link-btn" href="https://kids.donga.com/news/articleView.html?idxno=170451" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>제주 바다에 돌고래 166마리가 나타났어요!</strong><small>어린이동아 (2026.12.02)</small></span><span class="sl-arrow">원문 보기 ↗</span></a><a class="static-link-btn" href="https://kids.donga.com/news/articleView.html?idxno=170457" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>취미로 별을 보던 사람들이 새 별을 찾았어요!</strong><small>어린이동아 (2026.12.02)</small></span><span class="sl-arrow">원문 보기 ↗</span></a></section>
+  <section class="static-news" data-issue-idx="0" data-page="1" style="display:none;" aria-label="1면 오늘의 주요 뉴스"><div class="news-grid"><article class="card news-card"><span class="news-tag">생태·동물</span><h3 class="news-title g-low">제주 바다에 돌고래 166마리가 나타났어요!</h3><h3 class="news-title g-high">제주 바다 남방큰돌고래 166마리 포착… 역대 최대 규모</h3><a class="news-photo-link" href="https://kids.donga.com/news/articleView.html?idxno=170451" target="_blank" rel="noopener noreferrer" aria-label="제주 바다에 돌고래 166마리가 나타났어요! 원문 기사 열기"><img class="news-img" src="assets/news_dolphin.jpg" alt="제주 바다에 돌고래 166마리가 나타났어요!" loading="lazy" /><span class="photo-link-cue">사진을 누르면 원문 기사로 ↗</span></a><p class="news-body g-low">제주 바다에서 남방큰돌고래 무려 166마리가 한꺼번에 헤엄치는 모습이 하늘에서 찍혔어요. 제주에서 이렇게 많은 돌고래가 한 번에 보인 것은 처음이에요! 하늘을 나는 드론 덕분에 작은 아기 돌고래까지 놓치지 않고 잘 셀 수 있었어요.</p><p class="news-body g-high">제주대 고래·해양생물보전연구센터와 다큐제주가 구좌읍 평대리 앞바다에서 남방큰돌고래 약 166마리를 드론으로 동시에 확인했어요. 기존 &#x27;사진 식별법&#x27;으로는 특징이 뚜렷하지 않은 어린 개체를 파악하기 어려웠는데, 드론 촬영 덕분에 보호가 필요한 돌고래 수를 더 정확하게 알게 됐습니다.</p><div class="news-src"><span>출처: 어린이동아 (2026.12.02)</span></div></article><article class="card news-card"><span class="news-tag">우주·과학</span><h3 class="news-title g-low">취미로 별을 보던 사람들이 새 별을 찾았어요!</h3><h3 class="news-title g-high">아마추어 연구자들, AI 활용해 새로운 왜소행성 후보 발견</h3><a class="news-photo-link" href="https://kids.donga.com/news/articleView.html?idxno=170457" target="_blank" rel="noopener noreferrer" aria-label="취미로 별을 보던 사람들이 새 별을 찾았어요! 원문 기사 열기"><img class="news-img" src="assets/news_dwarfplanet.jpg" alt="취미로 별을 보던 사람들이 새 별을 찾았어요!" loading="lazy" /><span class="photo-link-cue">사진을 누르면 원문 기사로 ↗</span></a><p class="news-body g-low">전문 과학자가 아닌 세 사람이 인공지능(AI) 친구의 도움을 받아 태양 주위를 도는 새로운 &#x27;왜소행성&#x27; 후보를 찾았어요. 이 별은 태양을 한 바퀴 도는 데 무려 410년이나 걸린대요! 우리도 호기심을 가지면 멋진 발견을 할 수 있어요.</p><p class="news-body g-high">개발자 조슈아 월크·루크 패리터와 AI 연구자 윌 디퓨가 AI &#x27;클로드&#x27;로 천체 탐색 프로그램을 만들어, 칠레 베라 C. 루빈 천문대 관측 자료와 약 500억 개의 예상 궤도를 비교했어요. 지름 약 590km로 추정되는 이 천체는 국제천문연맹(IAU)의 추가 확인을 거쳐 공식 인정 여부가 결정됩니다.</p><div class="news-src"><span>출처: 어린이동아 (2026.12.02)</span></div></article></div></section>
+  <section class="static-news" data-issue-idx="1" data-page="1" style="display:none;" aria-label="1면 오늘의 주요 뉴스"><div class="news-grid"><article class="card news-card"><span class="news-tag">우주·탐사</span><h3 class="news-title g-low">토성의 달로 가는 헬리콥터에 &#x27;눈&#x27;이 7개 생겼어요!</h3><h3 class="news-title g-high">NASA 타이탄 탐사 헬기 &#x27;드래건플라이&#x27;, 과학 카메라 7대 장착</h3><a class="news-photo-link" href="https://kids.donga.com/news/articleView.html?idxno=170414" target="_blank" rel="noopener noreferrer" aria-label="토성의 달로 가는 헬리콥터에 &#x27;눈&#x27;이 7개 생겼어요! 원문 기사 열기"><img class="news-img" src="assets/news_dragonfly.jpg" alt="토성의 달로 가는 헬리콥터에 &#x27;눈&#x27;이 7개 생겼어요!" loading="lazy" /><span class="photo-link-cue">사진을 누르면 원문 기사로 ↗</span></a><p class="news-body g-low">NASA가 토성의 달 &#x27;타이탄&#x27; 하늘을 날아다닐 무인 헬기 &#x27;드래건플라이&#x27;에 카메라 7대를 달았어요. 2028년에 출발해서 2034년에 도착해 하늘과 땅을 자세히 찍을 예정이래요.</p><p class="news-body g-high">무게 약 875kg, 회전날개 8개를 갖춘 드래건플라이는 짙은 대기와 낮은 중력을 이용해 타이탄 표면을 날며 탐사합니다. 새로 장착된 &#x27;드래건캠&#x27;은 아주 작은 모래 알갱이와 밤의 지형까지 촬영해 생명 탄생 이전 지구 환경의 단서를 찾을 계획입니다.</p><div class="news-src"><span>출처: 어린이동아 (2026.11.27)</span></div></article><article class="card news-card"><span class="news-tag">지구·환경</span><h3 class="news-title g-low">우주선이 쾅! 부딪힌 소행성에 커다란 구덩이가 생겼어요</h3><h3 class="news-title g-high">ESA 탐사선 헤라, DART 충돌 소행성 &#x27;디모르포스&#x27; 근접 사진 공개</h3><a class="news-photo-link" href="https://kids.donga.com/news/articleView.html?idxno=170429" target="_blank" rel="noopener noreferrer" aria-label="우주선이 쾅! 부딪힌 소행성에 커다란 구덩이가 생겼어요 원문 기사 열기"><img class="news-img" src="assets/news_dimorphos.png" alt="우주선이 쾅! 부딪힌 소행성에 커다란 구덩이가 생겼어요" loading="lazy" /><span class="photo-link-cue">사진을 누르면 원문 기사로 ↗</span></a><p class="news-body g-low">4년 전 NASA가 지구를 지키기 위해 시험 삼아 우주선을 소행성에 부딪혔어요. 유럽 탐사선 &#x27;헤라&#x27;가 가까이 가서 찍어 보니, 소행성 한쪽 면이 경기장만큼 푹 파여 있었답니다!</p><p class="news-body g-high">2022년 NASA의 쌍소행성 궤도수정 시험(DART)으로 우주선과 충돌한 디모르포스의 공전 주기가 약 33분 짧아졌으며, 최근 헤라가 29km 거리에서 촬영한 사진에서 소행성 폭 전체에 걸친 충돌구와 불규칙한 회전이 확인됐습니다.</p><div class="news-src"><span>출처: 어린이동아 (2026.11.30)</span></div></article></div></section>
+  <section class="static-news" data-issue-idx="2" data-page="1" style="display:none;" aria-label="1면 오늘의 주요 뉴스"><div class="news-grid"><article class="card news-card"><span class="news-tag">동물·크리스마스</span><h3 class="news-title g-low">원숭이들이 크리스마스 양말에서 간식을 찾았어요!</h3><h3 class="news-title g-high">고리꼬리여우원숭이의 크리스마스 선물… &#x27;행동풍부화&#x27;란?</h3><a class="news-photo-link" href="https://kids.donga.com/news/articleView.html?idxno=170450" target="_blank" rel="noopener noreferrer" aria-label="원숭이들이 크리스마스 양말에서 간식을 찾았어요! 원문 기사 열기"><img class="news-img" src="assets/news_lemur.jpg" alt="원숭이들이 크리스마스 양말에서 간식을 찾았어요!" loading="lazy" /><span class="photo-link-cue">사진을 누르면 원문 기사로 ↗</span></a><p class="news-body g-low">영국의 한 동물원에서 고리꼬리여우원숭이들에게 크리스마스 양말 속에 간식을 숨겨 주었어요. 원숭이들이 코로 킁킁 냄새를 맡아 직접 찾아 먹으니 지루하지 않고 건강해져요!</p><p class="news-body g-high">영국 ZSL 휩스네이드 동물원은 멸종 위기 동물인 고리꼬리여우원숭이가 양말 속에 숨겨진 먹이를 냄새로 찾게 했어요. 이처럼 동물원이 야생의 본능을 발휘하도록 환경과 놀이를 제공하는 활동을 &#x27;행동풍부화&#x27;라고 부릅니다.</p><div class="news-src"><span>출처: 어린이동아 (2026.12.02)</span></div></article><article class="card news-card"><span class="news-tag">어린이·우주</span><h3 class="news-title g-low">우리나라 초등학생 기자단이 NASA에 다녀왔어요!</h3><h3 class="news-title g-high">제3기 어린이 우주 기자단, 美 NASA 존슨우주센터 탐방기</h3><a class="news-photo-link" href="https://www.dongascience.com/ko/news/81390" target="_blank" rel="noopener noreferrer" aria-label="우리나라 초등학생 기자단이 NASA에 다녀왔어요! 원문 기사 열기"><img class="news-img" src="assets/news_nasa_kids.jpg" alt="우리나라 초등학생 기자단이 NASA에 다녀왔어요!" loading="lazy" /><span class="photo-link-cue">사진을 누르면 원문 기사로 ↗</span></a><p class="news-body g-low">어린이 우주 기자단 친구들이 미국 NASA에 가서 달에 갔던 커다란 로켓도 보고, 마시멜로로 우주복 실험도 해 보았어요. 실패해도 다시 도전하면 로켓이 높이 날아오른대요!</p><p class="news-body g-high">초등학교 4~6학년 어린이 우주 기자단 4명이 미국 휴스턴의 NASA 존슨우주센터를 찾아 새턴 V 로켓 실물과 아폴로 11호 옛 관제실을 둘러봤습니다. 영하 196°C 액체질소로부터 마시멜로를 지키는 우주복 설계 실습에도 도전했어요.</p><div class="news-src"><span>출처: 동아사이언스 (2026.12.14)</span></div></article></div></section>
+  <section class="static-news" data-issue-idx="3" data-page="1" style="display:none;" aria-label="1면 오늘의 주요 뉴스"><div class="news-grid"><article class="card news-card"><span class="news-tag">문화·전시</span><h3 class="news-title g-low">겨울 수목원에 반짝이는 소원 트리가 열렸어요!</h3><h3 class="news-title g-high">전국 수목원·정원문화원, 겨울·크리스마스 특별 전시 운영</h3><a class="news-photo-link" href="https://www.kidshankook.kr/news/articleView.html?idxno=18927" target="_blank" rel="noopener noreferrer" aria-label="겨울 수목원에 반짝이는 소원 트리가 열렸어요! 원문 기사 열기"><img class="news-img" src="assets/news_arboretum.jpg" alt="겨울 수목원에 반짝이는 소원 트리가 열렸어요!" loading="lazy" /><span class="photo-link-cue">사진을 누르면 원문 기사로 ↗</span></a><p class="news-body g-low">국립세종수목원과 한국자생식물원에서 겨울과 크리스마스를 맞아 예쁜 나무 장식과 소원 트리를 준비했어요. 자연에서 온 솔방울과 나뭇가지로 겨울 정원을 꾸몄답니다.</p><p class="news-body g-high">한국수목원정원관리원은 1월 31일까지 국립세종수목원에서 겨울 전시 &#x27;겨울, 마음 조각집&#x27;과 6m 높이의 주목나무·구상나무 트리를, 국립한국자생식물원에서는 자연 부산물을 활용한 &#x27;정원사의 겨울 준비&#x27;를 선보입니다.</p><div class="news-src"><span>출처: 소년한국일보 (2026.11.29)</span></div></article><article class="card news-card"><span class="news-tag">역사·문화</span><h3 class="news-title g-low">광화문과 청계천이 반짝이는 겨울 빛 축제로 변했어요!</h3><h3 class="news-title g-high">2026 서울빛초롱축제·광화문 마켓 성황리 운영 중</h3><a class="news-photo-link" href="https://stolantern.com/" target="_blank" rel="noopener noreferrer" aria-label="광화문과 청계천이 반짝이는 겨울 빛 축제로 변했어요! 원문 기사 열기"><img class="news-img" src="assets/news_dolphin.jpg" alt="광화문과 청계천이 반짝이는 겨울 빛 축제로 변했어요!" loading="lazy" /><span class="photo-link-cue">사진을 누르면 원문 기사로 ↗</span></a><p class="news-body g-low">지금 서울 청계천에서는 &#x27;서울빛초롱축제&#x27;가, 광화문광장에서는 &#x27;광화문 마켓&#x27;이 열리고 있어요. 무료로 구경할 수 있고 예쁜 등불과 큰 크리스마스 트리가 가득하대요.</p><p class="news-body g-high">청계광장~삼일교 1.2km 구간에서 매일 18:00~23:00 열리는 서울빛초롱축제(2027.1.31까지)와 광화문광장의 광화문 마켓(일~목 17:30~22:00, 금·토 17:30~22:30, 2027.1.10까지)이 무료로 시민들을 맞이하고 있습니다.</p><div class="news-src"><span>출처: 서울시·서울관광재단 (2026.12)</span></div></article></div></section>
+  <section class="static-news" data-issue-idx="4" data-page="1" style="display:none;" aria-label="1면 오늘의 주요 뉴스"><div class="news-grid"><article class="card news-card"><span class="news-tag">겨울·축제</span><h3 class="news-title g-low">올겨울 소원 트리에 어떤 소원을 적어 볼까요?</h3><h3 class="news-title g-high">겨울 정원과 크리스마스 트리 속 자생식물 이야기</h3><a class="news-photo-link" href="https://www.kidshankook.kr/news/articleView.html?idxno=18927" target="_blank" rel="noopener noreferrer" aria-label="올겨울 소원 트리에 어떤 소원을 적어 볼까요? 원문 기사 열기"><img class="news-img" src="assets/news_arboretum.jpg" alt="올겨울 소원 트리에 어떤 소원을 적어 볼까요?" loading="lazy" /><span class="photo-link-cue">사진을 누르면 원문 기사로 ↗</span></a><p class="news-body g-low">수목원들이 겨울을 맞아 구상나무와 주목나무로 만든 크리스마스 트리와 소원지를 준비했어요. 한 해 동안 고마웠던 가족과 친구를 떠올리며 따뜻한 소원을 적어 보세요.</p><p class="news-body g-high">국립세종수목원은 12월 22일부터 관람객 참여 소원 트리를 운영하며, 한국자생식물원은 우리나라 자생식물인 구상나무·주목나무와 크리스마스 문화를 엮은 겨울 전시를 1월 31일까지 이어 갑니다.</p><div class="news-src"><span>출처: 소년한국일보 (2026.11.29)</span></div></article><article class="card news-card"><span class="news-tag">과학·겨울</span><h3 class="news-title g-low">동물 친구들에게도 따뜻한 크리스마스 간식이!</h3><h3 class="news-title g-high">크리스마스 카운트다운으로 알아본 지구촌 동물원 행동풍부화</h3><a class="news-photo-link" href="https://kids.donga.com/news/articleView.html?idxno=170450" target="_blank" rel="noopener noreferrer" aria-label="동물 친구들에게도 따뜻한 크리스마스 간식이! 원문 기사 열기"><img class="news-img" src="assets/news_lemur.jpg" alt="동물 친구들에게도 따뜻한 크리스마스 간식이!" loading="lazy" /><span class="photo-link-cue">사진을 누르면 원문 기사로 ↗</span></a><p class="news-body g-low">영국 동물원의 고리꼬리여우원숭이들이 크리스마스 카운트다운 양말에서 맛있는 간식을 찾았어요. 지구촌 동물 친구들도 행복한 겨울을 보내길 바라는 마음이에요.</p><p class="news-body g-high">연말 특별 간식 이벤트는 관람객에게 즐거움을 줄 뿐 아니라, 멸종 위기 동물들이 타고난 탐색 본능을 발휘하도록 도와 건강한 겨울나기를 지원합니다.</p><div class="news-src"><span>출처: 어린이동아 (2026.12.02)</span></div></article></div></section>
   <section class="static-links" data-issue-idx="0" data-page="3" style="display:none;" aria-label="웹툰 원본 바로가기"><div class="sl-head">웹툰 원본 바로가기</div><a class="static-link-btn" href="https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12610" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>일상 에피소드 · 새 건데 다 버린다고?</strong><small>국가환경교육센터 &#x27;자원순환&#x27; (공공누리 제1유형)</small></span><span class="sl-arrow">원본 보기 ↗</span></a></section>
-  <section class="static-links" data-issue-idx="1" data-page="1" style="display:none;" aria-label="원문 기사 바로가기"><div class="sl-head">원문 기사 바로가기</div><a class="static-link-btn" href="https://kids.donga.com/news/articleView.html?idxno=170414" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>토성의 달로 가는 헬리콥터에 &#x27;눈&#x27;이 7개 생겼어요!</strong><small>어린이동아 (2026.11.27)</small></span><span class="sl-arrow">원문 보기 ↗</span></a><a class="static-link-btn" href="https://kids.donga.com/news/articleView.html?idxno=170429" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>우주선이 쾅! 부딪힌 소행성에 커다란 구덩이가 생겼어요</strong><small>어린이동아 (2026.11.30)</small></span><span class="sl-arrow">원문 보기 ↗</span></a></section>
   <section class="static-links" data-issue-idx="1" data-page="3" style="display:none;" aria-label="웹툰 원본 바로가기"><div class="sl-head">웹툰 원본 바로가기</div><a class="static-link-btn" href="https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12602" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>과학 웹툰 · 깨끗한 물이 아파요!</strong><small>국가환경교육센터 &#x27;세계 물의 날&#x27; (공공누리 제1유형)</small></span><span class="sl-arrow">원본 보기 ↗</span></a></section>
-  <section class="static-links" data-issue-idx="2" data-page="1" style="display:none;" aria-label="원문 기사 바로가기"><div class="sl-head">원문 기사 바로가기</div><a class="static-link-btn" href="https://kids.donga.com/news/articleView.html?idxno=170450" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>원숭이들이 크리스마스 양말에서 간식을 찾았어요!</strong><small>어린이동아 (2026.12.02)</small></span><span class="sl-arrow">원문 보기 ↗</span></a><a class="static-link-btn" href="https://www.dongascience.com/ko/news/81390" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>우리나라 초등학생 기자단이 NASA에 다녀왔어요!</strong><small>동아사이언스 (2026.12.14)</small></span><span class="sl-arrow">원문 보기 ↗</span></a></section>
-  <section class="static-links" data-issue-idx="3" data-page="1" style="display:none;" aria-label="원문 기사 바로가기"><div class="sl-head">원문 기사 바로가기</div><a class="static-link-btn" href="https://www.kidshankook.kr/news/articleView.html?idxno=18927" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>겨울 수목원에 반짝이는 소원 트리가 열렸어요!</strong><small>소년한국일보 (2026.11.29)</small></span><span class="sl-arrow">원문 보기 ↗</span></a><a class="static-link-btn" href="https://stolantern.com/" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>광화문과 청계천이 반짝이는 겨울 빛 축제로 변했어요!</strong><small>서울시·서울관광재단 (2026.12)</small></span><span class="sl-arrow">원문 보기 ↗</span></a></section>
-  <section class="static-links" data-issue-idx="4" data-page="1" style="display:none;" aria-label="원문 기사 바로가기"><div class="sl-head">원문 기사 바로가기</div><a class="static-link-btn" href="https://www.kidshankook.kr/news/articleView.html?idxno=18927" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>올겨울 소원 트리에 어떤 소원을 적어 볼까요?</strong><small>소년한국일보 (2026.11.29)</small></span><span class="sl-arrow">원문 보기 ↗</span></a><a class="static-link-btn" href="https://kids.donga.com/news/articleView.html?idxno=170450" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>동물 친구들에게도 따뜻한 크리스마스 간식이!</strong><small>어린이동아 (2026.12.02)</small></span><span class="sl-arrow">원문 보기 ↗</span></a></section>
 
   <section class="pdf-bar" aria-label="인쇄 안내">
     <strong style="font-size:14.5px;">인쇄 안내 · A3 가로 2쪽(4면 양면 인쇄용)</strong>
@@ -943,21 +994,8 @@ function renderPage1(issue) {
   const wx = issue.weather;
   const tip = g === "low" ? wx.low_tip : wx.high_tip;
   const banner = issue.family_event ? `<div class="banner">★ ${escapeHtml(issue.family_event)}</div>` : "";
-  const cards = issue.news.map(n => {
-    const art = n[g];
-    return `
-      <article class="card">
-        <span class="news-tag">${escapeHtml(n.tag)}</span>
-        <h3 class="news-title">${escapeHtml(art.title)}</h3>
-        <img class="news-img" src="assets/${escapeHtml(n.image)}" alt="${escapeHtml(art.title)}" loading="lazy" />
-        <p class="news-body">${escapeHtml(art.body)}</p>
-        <div class="news-src">
-          <span>출처: ${escapeHtml(n.source)}</span>
-          <span style="color:var(--muted);font-size:12px;">아래에서 원문 열기 ↓</span>
-        </div>
-      </article>
-    `;
-  }).join("");
+  // The news cards (photo wrapped in a static <a href>) live in the
+  // section.static-news (data-issue-idx / data-page="1") blocks in the HTML.
   return `
     ${banner}
     <div class="wx-bar">
@@ -970,8 +1008,7 @@ function renderPage1(issue) {
         <div class="wx-attr">출처: Apple Weather · 울산광역시 동구 기준 (2026-12-20 예보)</div>
       </div>
     </div>
-    <div class="sec-head"><h2>오늘의 주요 뉴스</h2><span class="meta">원문 사진 · 출처 수록</span></div>
-    <div class="news-grid">${cards}</div>
+    <div class="sec-head"><h2>오늘의 주요 뉴스</h2><span class="meta">사진을 누르면 원문으로 ↗</span></div>
   `;
 }
 
@@ -1286,7 +1323,7 @@ function render() {
   else if (state.page === 3) { content.innerHTML = renderPage3(issue); initCrossword(issue); }
   else content.innerHTML = renderPage4(issue);
 
-  document.querySelectorAll(".static-links").forEach(sec => {
+  document.querySelectorAll(".static-links, .static-news").forEach(sec => {
     const match = Number(sec.dataset.issueIdx) === state.issueIdx && Number(sec.dataset.page) === state.page;
     sec.style.display = match ? "block" : "none";
   });
