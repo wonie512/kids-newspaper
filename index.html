@@ -8,81 +8,44 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <title>우리집 어린이 신문</title>
 <style>
-/*
-Look options:
-1. Chalkboard classroom noticeboard (dark slate green, chalk white text)
-2. Sunday kids broadsheet newspaper (warm newsprint #FCF9F2, deep ink #1C1917, cheerful orange #E85D04 for 저학년 / royal news blue #1D4ED8 for 고학년)
-3. Craft sticker scrapbook (pastel grid, tape accents)
-Chosen: #2 Sunday kids broadsheet newspaper — crisp editorial grid with thick masthead rules, column dividers, ink-printed stamp badges, real article photography, dotted Hanja boxes, 4-line English notebook staves, and an interactive crossword. Dark mode dims to midnight newsroom slate (#14161A) with warm paper-ink text (#F2EFE9).
-Layout note: built with flexbox (-webkit- prefixes) so it renders on iPad 2 / iOS 9.3.5 Safari 9.1 as well as modern browsers.
-*/
-:root {
-  --bg: #FCF9F2;
-  --surface: #FFFFFF;
-  --surface-alt: #F4F0E6;
-  --ink: #1C1917;
-  --muted: #57534E;
-  --line: #DDD6C8;
-  --accent: #E85D04;
-  --accent-soft: #FFF1E6;
-  --accent-ink: #FFFFFF;
-  --warn-bg: #FEF3C7;
-  --warn-ink: #92400E;
-  --warn-line: #F59E0B;
-  --guide: #CBD5E1;
-  --ok: #15803D;
-  --ok-bg: #DCFCE7;
-  --shadow: 0 1px 0 rgba(28,25,23,0.06);
-  --font-title: "Jua", "Pretendard", sans-serif;
-  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: "Hahmlet", serif;
-}
-[data-grade="high"] {
-  --accent: #1D4ED8;
-  --accent-soft: #EFF6FF;
-}
-[data-theme="dark"] {
-  --bg: #14161A;
-  --surface: #1D2128;
-  --surface-alt: #252B35;
-  --ink: #F2EFE9;
-  --muted: #B0B7C3;
-  --line: #343C4A;
-  --accent: #FB8500;
-  --accent-soft: #2D2218;
-  --accent-ink: #14161A;
-  --warn-bg: #362B14;
-  --warn-ink: #FDE68A;
-  --warn-line: #D97706;
-  --guide: #475569;
-  --ok: #4ADE80;
-  --ok-bg: #132A1C;
-  --shadow: none;
-}
-[data-theme="dark"][data-grade="high"] {
-  --accent: #60A5FA;
-  --accent-soft: #17253B;
-}
+/* =====================================================================
+   우리집 어린이 신문 — iOS 9.3.5 Safari 9.1 호환 스타일시트
+   - CSS 사용자 지정 속성을 전혀 사용하지 않습니다.
+     (Safari 9.1은 테마/학년 전환 시 변수 재계산이 불안정합니다.)
+   - 모든 색을 16진수로 직접 지정하고, 다크모드는 body.theme-dark,
+     고학년은 body.grade-high 클래스 조합으로 덮어씁니다.
+   - CSS Grid, flex gap, 뷰포트 높이 단위, 수식 폭 없이 -webkit-flex + 안전한 % 폭만 씁니다.
+   색 팔레트 (라이트·저학년 기본):
+     bg #FCF9F2 / surface #FFFFFF / surface-alt #F4F0E6 / ink #1C1917
+     muted #57534E / line #DDD6C8 / accent #C2410C / accent-soft #FFF1E6
+   다크모드:
+     bg #14161A / surface #1D2128 / surface-alt #252B35 / ink #F2EFE9
+     muted #B0B7C3 / line #343C4A / accent #FB8500 / accent-soft #2D2218
+   고학년(라이트): accent #1D4ED8 / accent-soft #EFF6FF
+   고학년(다크): accent #60A5FA / accent-soft #17253B
+   ===================================================================== */
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
+  background-color: #FCF9F2;
+  color: #1C1917;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.55;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
+html.theme-dark { background-color: #14161A; }
 body {
   padding-bottom: 28px;
+  background-color: #FCF9F2;
+  color: #1C1917;
 }
-@supports (padding-bottom: env(safe-area-inset-bottom)) {
-  body {
-    padding-bottom: calc(28px + env(safe-area-inset-bottom));
-  }
+body.theme-dark {
+  background-color: #14161A;
+  color: #F2EFE9;
 }
 .wrap {
   max-width: 780px;
@@ -118,8 +81,8 @@ body {
 .seg {
   display: -webkit-inline-flex;
   display: inline-flex;
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
+  background-color: #F4F0E6;
+  border: 1px solid #DDD6C8;
   border-radius: 10px;
   padding: 3px;
   min-width: 0;
@@ -128,9 +91,9 @@ body {
   -webkit-appearance: none;
   appearance: none;
   border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-body);
+  background-color: transparent;
+  color: #57534E;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 13px;
   font-weight: 700;
   min-height: 38px;
@@ -140,16 +103,16 @@ body {
   white-space: nowrap;
 }
 .seg button.active {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background-color: #C2410C;
+  color: #FFFFFF;
 }
 .icon-btn {
   -webkit-appearance: none;
   appearance: none;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-body);
+  border: 1px solid #DDD6C8;
+  background-color: #FFFFFF;
+  color: #1C1917;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 13px;
   font-weight: 700;
   min-height: 44px;
@@ -168,15 +131,49 @@ body {
   height: 44px;
   min-height: 44px;
   padding: 0;
+  margin: 0;
+  line-height: 0;
   -webkit-justify-content: center;
   justify-content: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-appearance: none;
+  appearance: none;
+  overflow: hidden;
 }
 .icon-btn.icon-only .glyph { margin-right: 0; }
-.printer-emoji {
-  display: block;
-  font-size: 20px;
-  line-height: 1;
+
+/* Printer button: inline SVG centered by absolute offset (safe on iOS 9 buttons) */
+#btnPrintGuide {
+  position: relative;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  -webkit-appearance: none;
+  appearance: none;
 }
+#btnPrintGuide .printer-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
+  display: block;
+  color: inherit;
+}
+
 .icon-btn:active, .seg button:active, .day-chip:active, .page-tab:active, .btn:active {
   -webkit-transform: scale(0.97);
   transform: scale(0.97);
@@ -198,15 +195,15 @@ body {
 
 /* Masthead */
 .masthead {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background-color: #C2410C;
+  color: #FFFFFF;
   border-radius: 14px;
   padding: 18px 14px 14px;
   text-align: center;
   margin-bottom: 10px;
 }
 .masthead h1 {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 30px;
   font-weight: 400;
   line-height: 1.15;
@@ -215,26 +212,29 @@ body {
 }
 .masthead .sub {
   font-size: 13px;
-  opacity: 0.94;
   font-weight: 500;
 }
 
-/* Day strip — was CSS grid (5 columns), now flex wrap with percentage widths */
+/* Day strip — 5 chips in one row: 5 x 18.8% = 94% + space-between */
 .day-strip {
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin: 0 -3px 4px;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin: 0 0 4px;
 }
 .day-chip {
   -webkit-appearance: none;
   appearance: none;
-  width: calc(20% - 6px);
-  margin: 0 3px 6px;
-  border: 1.5px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
+  width: 18.8%;
+  margin: 0 0 6px;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  border: 1.5px solid #DDD6C8;
+  background-color: #FFFFFF;
+  color: #1C1917;
   border-radius: 10px;
   padding: 8px 2px;
   min-height: 54px;
@@ -250,45 +250,49 @@ body {
   min-width: 0;
 }
 .day-chip .dw {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 16px;
   line-height: 1;
   margin-bottom: 2px;
 }
 .day-chip .dd {
   font-size: 11px;
-  color: var(--muted);
+  color: #57534E;
 }
 .day-chip.active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: #C2410C;
+  background-color: #FFF1E6;
 }
 .day-chip.active .dw,
 .day-chip.active .dd {
-  color: var(--accent);
+  color: #C2410C;
   font-weight: 700;
 }
 
-/* Page Tabs — was CSS grid (4 columns), now flex wrap with percentage widths */
+/* Page Tabs — 4 tabs in one row: 4 x 23.5% = 94% + space-between */
 .page-tabs {
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin: 0 -3px 8px;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin: 0 0 8px;
 }
 .page-tab {
   -webkit-appearance: none;
   appearance: none;
-  width: calc(25% - 6px);
-  margin: 0 3px 6px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
+  width: 23.5%;
+  margin: 0 0 6px;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  border: 1px solid #DDD6C8;
+  background-color: #FFFFFF;
+  color: #57534E;
   border-radius: 10px;
   min-height: 46px;
   padding: 6px 4px;
-  font-family: var(--font-body);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -301,15 +305,16 @@ body {
   -webkit-justify-content: center;
   justify-content: center;
   line-height: 1.25;
+  min-width: 0;
 }
 .page-tab span.num {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 15px;
 }
 .page-tab.active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background-color: #1B1D22;
+  color: #FFFFFF;
+  border-color: #1B1D22;
 }
 
 /* Newspaper sections */
@@ -320,39 +325,40 @@ body {
   align-items: baseline;
   -webkit-justify-content: space-between;
   justify-content: space-between;
-  border-bottom: 2.5px solid var(--accent);
+  border-bottom: 2.5px solid #C2410C;
   padding-bottom: 5px;
   margin: 14px 0 10px;
 }
 .sec-head h2 {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 20px;
   font-weight: 400;
-  color: var(--accent);
+  color: #C2410C;
   margin: 0 8px 0 0;
 }
 .sec-head .meta {
   font-size: 12px;
-  color: var(--muted);
+  color: #57534E;
   white-space: nowrap;
 }
 
 .card {
-  background: var(--surface);
-  border: 1.5px solid var(--line);
+  background-color: #FFFFFF;
+  border: 1.5px solid #DDD6C8;
   border-radius: 12px;
   padding: 14px;
   margin-bottom: 12px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 1px 0 rgba(28, 25, 23, 0.06);
 }
 .card.soft {
-  background: var(--accent-soft);
-  border-color: var(--accent);
+  background-color: #FFF1E6;
+  border-color: #C2410C;
+  box-shadow: none;
 }
 .banner {
-  background: var(--warn-bg);
-  border: 1.5px solid var(--warn-line);
-  color: var(--warn-ink);
+  background-color: #FEF3C7;
+  border: 1.5px solid #F59E0B;
+  color: #92400E;
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 13.5px;
@@ -367,8 +373,8 @@ body {
   display: flex;
   -webkit-align-items: center;
   align-items: center;
-  background: var(--surface);
-  border: 1.5px solid var(--line);
+  background-color: #FFFFFF;
+  border: 1.5px solid #DDD6C8;
   border-radius: 12px;
   padding: 12px;
   margin-bottom: 12px;
@@ -377,7 +383,7 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: var(--surface-alt);
+  background-color: #F4F0E6;
   display: -webkit-flex;
   display: flex;
   -webkit-align-items: center;
@@ -388,41 +394,48 @@ body {
   flex-shrink: 0;
   margin-right: 12px;
 }
+.wx-icon .glyph {
+  width: 24px;
+  height: 24px;
+  color: #C2410C;
+}
 .wx-main {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 17px;
   margin: 0 0 2px;
 }
 .wx-sub {
   font-size: 12.5px;
-  color: var(--muted);
+  color: #57534E;
   margin: 0;
 }
 .wx-attr {
   font-size: 11px;
-  color: var(--muted);
+  color: #57534E;
   margin-top: 3px;
 }
 
-/* News article — was CSS grid, now flex wrap with percentage widths */
+/* News article — 2 columns at >=680px: 2 x 48.8% = 97.6% + space-between */
 .news-grid {
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin: 0 -6px;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin: 0;
 }
 .news-grid > .news-card {
-  width: calc(100% - 12px);
-  margin: 0 6px 12px;
+  width: 100%;
+  margin: 0 0 12px;
 }
 @media (min-width: 680px) {
-  .news-grid > .news-card { width: calc(50% - 12px); }
+  .news-grid > .news-card { width: 48.8%; }
 }
 .news-tag {
   display: inline-block;
-  background: var(--accent);
-  color: var(--accent-ink);
+  background-color: #C2410C;
+  color: #FFFFFF;
   font-size: 11.5px;
   font-weight: 700;
   padding: 2px 8px;
@@ -430,7 +443,7 @@ body {
   margin-bottom: 6px;
 }
 .news-title {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 19px;
   font-weight: 400;
   line-height: 1.3;
@@ -440,23 +453,23 @@ body {
   width: 100%;
   height: auto;
   border-radius: 8px;
-  border: 1px solid var(--line);
+  border: 1px solid #DDD6C8;
   margin-bottom: 8px;
   display: block;
-  background: var(--surface-alt);
+  background-color: #F4F0E6;
 }
 .news-body {
-  font-size: 15px;
-  line-height: 1.65;
-  margin: 0 0 10px;
-}
-[data-grade="low"] .news-body {
   font-size: 16px;
   line-height: 1.72;
+  margin: 0 0 10px;
+}
+body.grade-high .news-body {
+  font-size: 15px;
+  line-height: 1.65;
 }
 .news-src {
   font-size: 12px;
-  color: var(--muted);
+  color: #57534E;
   display: -webkit-flex;
   display: flex;
   -webkit-align-items: center;
@@ -465,12 +478,12 @@ body {
   justify-content: space-between;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  border-top: 1px dashed var(--line);
+  border-top: 1px dashed #DDD6C8;
   padding-top: 8px;
 }
 .news-src > * + * { margin-left: 8px; }
 .news-src a {
-  color: var(--accent);
+  color: #C2410C;
   font-weight: 700;
   text-decoration: none;
 }
@@ -480,15 +493,15 @@ body {
   display: none;
 }
 .g-high { display: none; }
-body[data-grade="high"] .g-low { display: none; }
-body[data-grade="high"] .g-high { display: block; }
+body.grade-high .g-low { display: none; }
+body.grade-high .g-high { display: block; }
 .news-photo-link {
   position: relative;
   display: block;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid #DDD6C8;
   border-radius: 10px;
   overflow: hidden;
-  background: var(--surface-alt);
+  background-color: #F4F0E6;
   margin-bottom: 8px;
   text-decoration: none;
   color: inherit;
@@ -499,7 +512,7 @@ body[data-grade="high"] .g-high { display: block; }
   -webkit-transform: scale(0.99);
   transform: scale(0.99);
 }
-.news-photo-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.news-photo-link:focus { outline: 2px solid #C2410C; outline-offset: 2px; }
 .news-photo-link .news-img {
   margin: 0;
   border: 0;
@@ -507,7 +520,7 @@ body[data-grade="high"] .g-high { display: block; }
   width: 100%;
   height: auto;
   display: block;
-  background: var(--surface-alt);
+  background-color: #F4F0E6;
 }
 .photo-link-cue {
   position: absolute;
@@ -519,7 +532,7 @@ body[data-grade="high"] .g-high { display: block; }
   align-items: center;
   padding: 5px 9px;
   border-radius: 999px;
-  background: rgba(28, 25, 23, 0.82);
+  background-color: rgba(28, 25, 23, 0.85);
   color: #FFFFFF;
   font-size: 11.5px;
   font-weight: 700;
@@ -531,30 +544,34 @@ body[data-grade="high"] .g-high { display: block; }
 
 /* Page 2: Practice boxes & canvas */
 .big-word {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 24px;
   margin: 0 0 6px;
 }
 .uk-word {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 26px;
-  color: var(--accent);
+  color: #C2410C;
   margin: 0 0 4px;
 }
-/* Hanja row — was CSS grid (4 columns), now flex wrap with percentage widths */
+/* Hanja row — 4 boxes in one row: 4 x 23.8% = 95.2% + space-between */
 .hanja-row {
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin: 4px -4px 2px;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin: 4px 0 2px;
 }
 .hanja-box {
-  width: calc(25% - 8px);
+  width: 23.8%;
   height: 84px;
-  margin: 4px;
-  border: 1.5px solid var(--ink);
-  background: var(--surface);
+  margin: 4px 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  border: 1.5px solid #1C1917;
+  background-color: #FFFFFF;
   position: relative;
   display: -webkit-flex;
   display: flex;
@@ -562,9 +579,10 @@ body[data-grade="high"] .g-high { display: block; }
   align-items: center;
   -webkit-justify-content: center;
   justify-content: center;
-  font-family: var(--font-serif);
+  font-family: "Hahmlet", serif;
   font-size: 42px;
   border-radius: 6px;
+  min-width: 0;
 }
 @media (min-width: 480px) {
   .hanja-box { height: 110px; font-size: 52px; }
@@ -580,18 +598,18 @@ body[data-grade="high"] .g-high { display: block; }
 }
 .hanja-box::before {
   top: 50%; left: 0; right: 0;
-  border-top: 1px dashed var(--guide);
+  border-top: 1px dashed #CBD5E1;
 }
 .hanja-box::after {
   left: 50%; top: 0; bottom: 0;
-  border-left: 1px dashed var(--guide);
+  border-left: 1px dashed #CBD5E1;
 }
 .hanja-box.guide span { opacity: 0.22; }
 .hanja-box.blank span { opacity: 0; }
 .hanja-box span { position: relative; z-index: 1; }
 
 .en-phrase {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 22px;
   margin: 0 0 2px;
 }
@@ -599,7 +617,7 @@ body[data-grade="high"] .g-high { display: block; }
   position: relative;
   height: 62px;
   margin: 10px 0 6px;
-  background: var(--surface);
+  background-color: #FFFFFF;
   border-radius: 6px;
   padding: 0 8px;
   overflow: hidden;
@@ -607,17 +625,17 @@ body[data-grade="high"] .g-high { display: block; }
 .en-staff .l1, .en-staff .l2, .en-staff .l3, .en-staff .l4 {
   position: absolute; left: 0; right: 0; height: 1px;
 }
-.en-staff .l1 { top: 8px; background: #94A3B8; }
+.en-staff .l1 { top: 8px; background-color: #94A3B8; }
 .en-staff .l2 { top: 24px; border-top: 1px dashed #94A3B8; }
-.en-staff .l3 { top: 40px; background: #EF4444; height: 1.5px; }
-.en-staff .l4 { top: 56px; background: #94A3B8; }
+.en-staff .l3 { top: 40px; background-color: #EF4444; height: 1.5px; }
+.en-staff .l4 { top: 56px; background-color: #94A3B8; }
 .en-staff .ghost {
   position: relative;
   z-index: 1;
   font-size: 26px;
   line-height: 40px;
   padding-top: 9px;
-  color: var(--ink);
+  color: #1C1917;
   opacity: 0.2;
   white-space: nowrap;
   overflow: hidden;
@@ -626,10 +644,10 @@ body[data-grade="high"] .g-high { display: block; }
 
 .trace-wrap {
   margin-top: 10px;
-  border: 1.5px dashed var(--accent);
+  border: 1.5px dashed #C2410C;
   border-radius: 10px;
   padding: 8px;
-  background: var(--surface);
+  background-color: #FFFFFF;
 }
 .trace-head {
   display: -webkit-flex;
@@ -640,7 +658,7 @@ body[data-grade="high"] .g-high { display: block; }
   justify-content: space-between;
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent);
+  color: #C2410C;
   margin-bottom: 6px;
 }
 .trace-canvas {
@@ -648,30 +666,34 @@ body[data-grade="high"] .g-high { display: block; }
   height: 110px;
   display: block;
   touch-action: none;
-  border: 1px solid var(--line);
+  border: 1px solid #DDD6C8;
   border-radius: 8px;
-  background: var(--bg);
+  background-color: #FCF9F2;
 }
 
-/* Page 3: Toon 2x2 — was CSS grid, now flex wrap with percentage widths */
+/* Page 3: Toon 2x2 — 2 x 48.8% = 97.6% + space-between */
 .toon-grid {
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin: 8px -4px 0;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin: 8px 0 0;
 }
 .toon-panel {
-  width: calc(50% - 8px);
-  margin: 0 4px 8px;
-  border: 1.5px solid var(--ink);
+  width: 48.8%;
+  margin: 0 0 8px;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  border: 1.5px solid #1C1917;
   border-radius: 8px;
   overflow: hidden;
-  background: var(--surface);
+  background-color: #FFFFFF;
 }
 .toon-cap {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background-color: #C2410C;
+  color: #FFFFFF;
   font-size: 11.5px;
   font-weight: 700;
   padding: 4px 7px;
@@ -680,15 +702,15 @@ body[data-grade="high"] .g-high { display: block; }
   width: 100%;
   height: auto;
   display: block;
-  background: #FFFFFF;
+  background-color: #FFFFFF;
 }
 
-/* Page 3: Interactive Crossword — was CSS grid, now flex rows of cells */
+/* Page 3: Interactive Crossword — flex rows of cells */
 .cw-board {
   display: block;
   max-width: 340px;
   margin: 10px auto 12px;
-  background: var(--line);
+  background-color: #DDD6C8;
   padding: 3px;
   border-radius: 8px;
 }
@@ -702,17 +724,17 @@ body[data-grade="high"] .g-high { display: block; }
   height: 45px;
   margin: 1px;
   position: relative;
-  background: var(--surface-alt);
+  background-color: #F4F0E6;
   border-radius: 3px;
   min-width: 0;
 }
 .cw-cell.on {
-  background: var(--surface);
-  border: 1px solid var(--ink);
+  background-color: #FFFFFF;
+  border: 1px solid #1C1917;
 }
 .cw-cell.ok {
-  background: var(--ok-bg);
-  border-color: var(--ok);
+  background-color: #DCFCE7;
+  border-color: #15803D;
 }
 .cw-cell .num {
   position: absolute;
@@ -720,7 +742,7 @@ body[data-grade="high"] .g-high { display: block; }
   left: 3px;
   font-size: 9px;
   font-weight: 700;
-  color: var(--accent);
+  color: #C2410C;
   line-height: 1;
   pointer-events: none;
 }
@@ -731,34 +753,36 @@ body[data-grade="high"] .g-high { display: block; }
   height: 100%;
   border: 0;
   border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--font-title);
+  background-color: transparent;
+  color: #1C1917;
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 18px;
   text-align: center;
   padding: 0;
   outline: none;
 }
-/* Clues — was CSS grid, now flex wrap with percentage widths */
+/* Clues — 2 columns at >=600px: 2 x 48.8% = 97.6% */
 .clues-grid {
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin: -5px;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin: 0;
   font-size: 13.5px;
 }
 .clues-grid > div {
-  width: calc(100% - 10px);
-  margin: 5px;
+  width: 100%;
+  margin: 0 0 10px;
 }
 @media (min-width: 600px) {
-  .clues-grid > div { width: calc(50% - 10px); }
+  .clues-grid > div { width: 48.8%; }
 }
 .clues-grid h4 {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 15px;
-  color: var(--accent);
+  color: #C2410C;
   margin: 0 0 6px;
 }
 .clues-grid p { margin: 0 0 4px; }
@@ -767,7 +791,7 @@ body[data-grade="high"] .g-high { display: block; }
 .quiz-tag {
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--accent);
+  color: #C2410C;
   margin-bottom: 4px;
 }
 .quiz-q {
@@ -786,49 +810,51 @@ body[data-grade="high"] .g-high { display: block; }
   margin-top: 8px;
   padding: 8px 10px;
   border-radius: 8px;
-  background: var(--surface-alt);
+  background-color: #F4F0E6;
   font-size: 14px;
   display: none;
 }
 .quiz-reveal.show { display: block; }
 .quiz-reveal.ans {
-  background: var(--ok-bg);
-  color: var(--ok);
+  background-color: #DCFCE7;
+  color: #15803D;
   font-weight: 700;
 }
 
 /* Page 4 */
 .quote-box {
-  font-family: var(--font-serif);
+  font-family: "Hahmlet", serif;
   font-size: 19px;
   line-height: 1.55;
   margin: 0 0 8px;
 }
-/* Two columns — was CSS grid, now flex wrap with percentage widths */
+/* Two columns at >=560px: 2 x 48.8% = 97.6% */
 .two-col {
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin: -5px;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin: 0;
 }
 .two-col > .big-box {
-  width: calc(100% - 10px);
-  margin: 5px;
+  width: 100%;
+  margin: 0 0 10px;
 }
 @media (min-width: 560px) {
-  .two-col > .big-box { width: calc(50% - 10px); }
+  .two-col > .big-box { width: 48.8%; }
 }
 .big-box {
-  border: 2px solid var(--accent);
+  border: 2px solid #C2410C;
   border-radius: 12px;
   overflow: hidden;
-  background: var(--surface);
+  background-color: #FFFFFF;
 }
 .big-box .head {
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-family: var(--font-title);
+  background-color: #C2410C;
+  color: #FFFFFF;
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 18px;
   text-align: center;
   padding: 9px 10px;
@@ -844,7 +870,7 @@ body[data-grade="high"] .g-high { display: block; }
   margin-bottom: 2px;
 }
 .meal-meta {
-  color: var(--accent);
+  color: #C2410C;
   font-weight: 700;
   font-size: 13.5px;
   margin-bottom: 8px;
@@ -859,28 +885,28 @@ body[data-grade="high"] .g-high { display: block; }
   line-height: 1.5;
 }
 .meal-list .allergy {
-  color: var(--muted);
+  color: #57534E;
   font-size: 12.5px;
   font-weight: 600;
 }
 .meal-note {
-  color: var(--muted);
+  color: #57534E;
   font-size: 11.5px;
   line-height: 1.5;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #DDD6C8;
   padding-top: 7px;
 }
 .meal-holiday {
   font-weight: 700;
   font-size: 17px;
-  color: var(--accent);
+  color: #C2410C;
   margin: 6px 0;
 }
 .meal-holiday-sub {
   margin: 0 0 10px;
 }
 .sched-sub {
-  color: var(--accent);
+  color: #C2410C;
   font-weight: 700;
   font-size: 13px;
   margin: 8px 0 3px;
@@ -895,16 +921,16 @@ body[data-grade="high"] .g-high { display: block; }
   padding: 2px 0;
   line-height: 1.5;
 }
-.sched-list li.none { color: var(--muted); }
+.sched-list li.none { color: #57534E; }
 
 /* Buttons & PDF bar */
 .btn {
   -webkit-appearance: none;
   appearance: none;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-body);
+  border: 1px solid #DDD6C8;
+  background-color: #FFFFFF;
+  color: #1C1917;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 13px;
   font-weight: 700;
   min-height: 40px;
@@ -920,9 +946,9 @@ body[data-grade="high"] .g-high { display: block; }
   justify-content: center;
 }
 .btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background-color: #C2410C;
+  border-color: #C2410C;
+  color: #FFFFFF;
 }
 
 /* Print guide modal */
@@ -934,7 +960,7 @@ body[data-grade="high"] .g-high { display: block; }
   bottom: 0;
   left: 0;
   z-index: 1000;
-  background: rgba(28, 25, 23, 0.58);
+  background-color: rgba(28, 25, 23, 0.58);
   -webkit-align-items: center;
   align-items: center;
   -webkit-justify-content: center;
@@ -951,9 +977,9 @@ body[data-grade="high"] .g-high { display: block; }
   max-height: 86%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1.5px solid var(--line);
+  background-color: #FFFFFF;
+  color: #1C1917;
+  border: 1.5px solid #DDD6C8;
   border-radius: 14px;
   padding: 18px 16px 16px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
@@ -967,14 +993,18 @@ body[data-grade="high"] .g-high { display: block; }
   margin-bottom: 10px;
 }
 .print-modal-icon {
-  font-size: 22px;
-  line-height: 1.2;
+  width: 22px;
+  height: 22px;
+  line-height: 0;
   margin-right: 8px;
+  margin-top: 2px;
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
+  color: #C2410C;
+  display: block;
 }
 .print-modal-title {
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 18px;
   font-weight: 400;
   line-height: 1.35;
@@ -984,9 +1014,9 @@ body[data-grade="high"] .g-high { display: block; }
 .print-modal-text {
   font-size: 14.5px;
   line-height: 1.65;
-  color: var(--ink);
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
+  color: #1C1917;
+  background-color: #F4F0E6;
+  border: 1px solid #DDD6C8;
   border-radius: 10px;
   padding: 12px;
   margin: 0 0 14px;
@@ -1009,7 +1039,7 @@ body[data-grade="high"] .g-high { display: block; }
   display: block;
   max-width: 240px;
   margin: 8px 0 10px;
-  background: var(--line);
+  background-color: #DDD6C8;
   padding: 2px;
   border-radius: 6px;
 }
@@ -1023,41 +1053,41 @@ body[data-grade="high"] .g-high { display: block; }
   height: 30px;
   margin: 1px;
   min-width: 0;
-  background: var(--surface-alt);
+  background-color: #F4F0E6;
   display: -webkit-flex;
   display: flex;
   -webkit-align-items: center;
   align-items: center;
   -webkit-justify-content: center;
   justify-content: center;
-  font-family: var(--font-title);
+  font-family: "Jua", "Pretendard", sans-serif;
   font-size: 13px;
   border-radius: 2px;
 }
 .cw-ans-cell.on {
-  background: var(--surface);
-  color: var(--accent);
-  border: 1px solid var(--line);
+  background-color: #FFFFFF;
+  color: #C2410C;
+  border: 1px solid #DDD6C8;
 }
 
 .note-line {
   font-size: 12px;
-  color: var(--muted);
+  color: #57534E;
   margin-top: 6px;
 }
 
 .static-links {
   margin-top: 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background-color: #FFFFFF;
+  border: 1px solid #DDD6C8;
   border-radius: 14px;
   padding: 12px 14px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 1px 0 rgba(28, 25, 23, 0.06);
 }
 .sl-head {
   font-size: 13px;
   font-weight: 700;
-  color: var(--muted);
+  color: #57534E;
   margin-bottom: 8px;
 }
 .static-link-btn {
@@ -1070,11 +1100,11 @@ body[data-grade="high"] .g-high { display: block; }
   min-height: 44px;
   padding: 10px 12px;
   margin-top: 8px;
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
+  background-color: #F4F0E6;
+  border: 1px solid #DDD6C8;
   border-radius: 10px;
   text-decoration: none;
-  color: var(--ink);
+  color: #1C1917;
   -webkit-tap-highlight-color: transparent;
 }
 .static-link-btn:active {
@@ -1092,11 +1122,11 @@ body[data-grade="high"] .g-high { display: block; }
 .static-link-btn .sl-body strong {
   font-size: 13.5px;
   line-height: 1.3;
-  color: var(--ink);
+  color: #1C1917;
 }
 .static-link-btn .sl-body small {
   font-size: 12px;
-  color: var(--muted);
+  color: #57534E;
 }
 .static-link-btn .sl-arrow {
   -webkit-flex: 0 0 auto;
@@ -1104,9 +1134,161 @@ body[data-grade="high"] .g-high { display: block; }
   margin-left: 10px;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--accent);
+  color: #C2410C;
   white-space: nowrap;
 }
+
+/* Text utility classes (replace inline var() colors) */
+.txt-muted { color: #57534E; }
+.txt-accent { color: #C2410C; }
+.font-title { font-family: "Jua", "Pretendard", sans-serif; }
+
+/* =====================================================================
+   고학년 (라이트) — 파란 강조색
+   ===================================================================== */
+body.grade-high .seg button.active { background-color: #1D4ED8; color: #FFFFFF; }
+body.grade-high .masthead { background-color: #1D4ED8; color: #FFFFFF; }
+body.grade-high .day-chip.active { border-color: #1D4ED8; background-color: #EFF6FF; }
+body.grade-high .day-chip.active .dw,
+body.grade-high .day-chip.active .dd { color: #1D4ED8; }
+body.grade-high .sec-head { border-bottom-color: #1D4ED8; }
+body.grade-high .sec-head h2 { color: #1D4ED8; }
+body.grade-high .card.soft { background-color: #EFF6FF; border-color: #1D4ED8; }
+body.grade-high .wx-icon .glyph { color: #1D4ED8; }
+body.grade-high .news-tag { background-color: #1D4ED8; color: #FFFFFF; }
+body.grade-high .news-src a { color: #1D4ED8; }
+body.grade-high .news-photo-link:focus { outline-color: #1D4ED8; }
+body.grade-high .uk-word { color: #1D4ED8; }
+body.grade-high .trace-wrap { border-color: #1D4ED8; }
+body.grade-high .trace-head { color: #1D4ED8; }
+body.grade-high .toon-cap { background-color: #1D4ED8; color: #FFFFFF; }
+body.grade-high .cw-cell .num { color: #1D4ED8; }
+body.grade-high .clues-grid h4 { color: #1D4ED8; }
+body.grade-high .quiz-tag { color: #1D4ED8; }
+body.grade-high .btn.primary { background-color: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+body.grade-high .big-box { border-color: #1D4ED8; }
+body.grade-high .big-box .head { background-color: #1D4ED8; color: #FFFFFF; }
+body.grade-high .meal-meta { color: #1D4ED8; }
+body.grade-high .meal-holiday { color: #1D4ED8; }
+body.grade-high .sched-sub { color: #1D4ED8; }
+body.grade-high .cw-ans-cell.on { color: #1D4ED8; }
+body.grade-high .static-link-btn .sl-arrow { color: #1D4ED8; }
+body.grade-high .print-modal-icon { color: #1D4ED8; }
+body.grade-high .txt-accent { color: #1D4ED8; }
+
+/* =====================================================================
+   다크모드 (body.theme-dark) — 미드나이트 뉴스룸 슬레이트
+   ===================================================================== */
+body.theme-dark .seg { background-color: #252B35; border-color: #343C4A; }
+body.theme-dark .seg button { color: #B0B7C3; }
+body.theme-dark .seg button.active { background-color: #FB8500; color: #14161A; }
+body.theme-dark .icon-btn { border-color: #343C4A; background-color: #1D2128; color: #F2EFE9; }
+body.theme-dark .masthead { background-color: #FB8500; color: #14161A; }
+body.theme-dark .day-chip { border-color: #343C4A; background-color: #1D2128; color: #F2EFE9; }
+body.theme-dark .day-chip .dd { color: #B0B7C3; }
+body.theme-dark .day-chip.active { border-color: #FB8500; background-color: #2D2218; }
+body.theme-dark .day-chip.active .dw,
+body.theme-dark .day-chip.active .dd { color: #FB8500; }
+body.theme-dark .page-tab { border-color: #343C4A; background-color: #1D2128; color: #B0B7C3; }
+body.theme-dark .page-tab.active { background-color: #F2F3F5; color: #14161A; border-color: #F2F3F5; }
+body.theme-dark .sec-head { border-bottom-color: #FB8500; }
+body.theme-dark .sec-head h2 { color: #FB8500; }
+body.theme-dark .sec-head .meta { color: #B0B7C3; }
+body.theme-dark .card { background-color: #1D2128; border-color: #343C4A; box-shadow: none; }
+body.theme-dark .card.soft { background-color: #2D2218; border-color: #FB8500; }
+body.theme-dark .banner { background-color: #362B14; border-color: #D97706; color: #FDE68A; }
+body.theme-dark .wx-bar { background-color: #1D2128; border-color: #343C4A; }
+body.theme-dark .wx-icon { background-color: #252B35; }
+body.theme-dark .wx-icon .glyph { color: #FB8500; }
+body.theme-dark .wx-sub,
+body.theme-dark .wx-attr { color: #B0B7C3; }
+body.theme-dark .news-tag { background-color: #FB8500; color: #14161A; }
+body.theme-dark .news-img { border-color: #343C4A; background-color: #252B35; }
+body.theme-dark .news-src { color: #B0B7C3; border-top-color: #343C4A; }
+body.theme-dark .news-src a { color: #FB8500; }
+body.theme-dark .news-photo-link { border-color: #343C4A; background-color: #252B35; }
+body.theme-dark .news-photo-link:focus { outline-color: #FB8500; }
+body.theme-dark .news-photo-link .news-img { background-color: #252B35; }
+body.theme-dark .uk-word { color: #FB8500; }
+body.theme-dark .hanja-box { border-color: #F2EFE9; background-color: #1D2128; }
+body.theme-dark .hanja-box::before { border-top-color: #475569; }
+body.theme-dark .hanja-box::after { border-left-color: #475569; }
+body.theme-dark .en-staff { background-color: #252B35; }
+body.theme-dark .en-staff .ghost { color: #F2EFE9; }
+body.theme-dark .trace-wrap { border-color: #FB8500; background-color: #1D2128; }
+body.theme-dark .trace-head { color: #FB8500; }
+body.theme-dark .trace-canvas { border-color: #343C4A; background-color: #14161A; }
+body.theme-dark .toon-panel { border-color: #F2EFE9; background-color: #1D2128; }
+body.theme-dark .toon-cap { background-color: #FB8500; color: #14161A; }
+body.theme-dark .cw-board { background-color: #343C4A; }
+body.theme-dark .cw-cell { background-color: #252B35; }
+body.theme-dark .cw-cell.on { background-color: #1D2128; border-color: #F2EFE9; }
+body.theme-dark .cw-cell.ok { background-color: #132A1C; border-color: #4ADE80; }
+body.theme-dark .cw-cell .num { color: #FB8500; }
+body.theme-dark .cw-cell input { color: #F2EFE9; }
+body.theme-dark .clues-grid h4 { color: #FB8500; }
+body.theme-dark .quiz-tag { color: #FB8500; }
+body.theme-dark .quiz-reveal { background-color: #252B35; }
+body.theme-dark .quiz-reveal.ans { background-color: #132A1C; color: #4ADE80; }
+body.theme-dark .big-box { border-color: #FB8500; background-color: #1D2128; }
+body.theme-dark .big-box .head { background-color: #FB8500; color: #14161A; }
+body.theme-dark .meal-meta { color: #FB8500; }
+body.theme-dark .meal-list .allergy { color: #B0B7C3; }
+body.theme-dark .meal-note { color: #B0B7C3; border-top-color: #343C4A; }
+body.theme-dark .meal-holiday { color: #FB8500; }
+body.theme-dark .sched-sub { color: #FB8500; }
+body.theme-dark .sched-list li.none { color: #B0B7C3; }
+body.theme-dark .btn { border-color: #343C4A; background-color: #1D2128; color: #F2EFE9; }
+body.theme-dark .btn.primary { background-color: #FB8500; border-color: #FB8500; color: #14161A; }
+body.theme-dark .print-modal { background-color: rgba(0, 0, 0, 0.72); }
+body.theme-dark .print-modal-box { background-color: #1D2128; color: #F2EFE9; border-color: #343C4A; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); }
+body.theme-dark .print-modal-icon { color: #FB8500; }
+body.theme-dark .print-modal-text { color: #F2EFE9; background-color: #252B35; border-color: #343C4A; }
+body.theme-dark .cw-ans-mini { background-color: #343C4A; }
+body.theme-dark .cw-ans-cell { background-color: #252B35; }
+body.theme-dark .cw-ans-cell.on { background-color: #1D2128; color: #FB8500; border-color: #343C4A; }
+body.theme-dark .note-line { color: #B0B7C3; }
+body.theme-dark .static-links { background-color: #1D2128; border-color: #343C4A; box-shadow: none; }
+body.theme-dark .sl-head { color: #B0B7C3; }
+body.theme-dark .static-link-btn { background-color: #252B35; border-color: #343C4A; color: #F2EFE9; }
+body.theme-dark .static-link-btn .sl-body strong { color: #F2EFE9; }
+body.theme-dark .static-link-btn .sl-body small { color: #B0B7C3; }
+body.theme-dark .static-link-btn .sl-arrow { color: #FB8500; }
+body.theme-dark .txt-muted { color: #B0B7C3; }
+body.theme-dark .txt-accent { color: #FB8500; }
+
+/* =====================================================================
+   다크모드 + 고학년 — 밝은 하늘빛 강조색
+   ===================================================================== */
+body.theme-dark.grade-high .seg button.active { background-color: #60A5FA; color: #14161A; }
+body.theme-dark.grade-high .masthead { background-color: #60A5FA; color: #14161A; }
+body.theme-dark.grade-high .day-chip.active { border-color: #60A5FA; background-color: #17253B; }
+body.theme-dark.grade-high .day-chip.active .dw,
+body.theme-dark.grade-high .day-chip.active .dd { color: #60A5FA; }
+body.theme-dark.grade-high .sec-head { border-bottom-color: #60A5FA; }
+body.theme-dark.grade-high .sec-head h2 { color: #60A5FA; }
+body.theme-dark.grade-high .card.soft { background-color: #17253B; border-color: #60A5FA; }
+body.theme-dark.grade-high .wx-icon .glyph { color: #60A5FA; }
+body.theme-dark.grade-high .news-tag { background-color: #60A5FA; color: #14161A; }
+body.theme-dark.grade-high .news-src a { color: #60A5FA; }
+body.theme-dark.grade-high .news-photo-link:focus { outline-color: #60A5FA; }
+body.theme-dark.grade-high .uk-word { color: #60A5FA; }
+body.theme-dark.grade-high .trace-wrap { border-color: #60A5FA; }
+body.theme-dark.grade-high .trace-head { color: #60A5FA; }
+body.theme-dark.grade-high .toon-cap { background-color: #60A5FA; color: #14161A; }
+body.theme-dark.grade-high .cw-cell .num { color: #60A5FA; }
+body.theme-dark.grade-high .clues-grid h4 { color: #60A5FA; }
+body.theme-dark.grade-high .quiz-tag { color: #60A5FA; }
+body.theme-dark.grade-high .btn.primary { background-color: #60A5FA; border-color: #60A5FA; color: #14161A; }
+body.theme-dark.grade-high .big-box { border-color: #60A5FA; }
+body.theme-dark.grade-high .big-box .head { background-color: #60A5FA; color: #14161A; }
+body.theme-dark.grade-high .meal-meta { color: #60A5FA; }
+body.theme-dark.grade-high .meal-holiday { color: #60A5FA; }
+body.theme-dark.grade-high .sched-sub { color: #60A5FA; }
+body.theme-dark.grade-high .cw-ans-cell.on { color: #60A5FA; }
+body.theme-dark.grade-high .static-link-btn .sl-arrow { color: #60A5FA; }
+body.theme-dark.grade-high .print-modal-icon { color: #60A5FA; }
+body.theme-dark.grade-high .txt-accent { color: #60A5FA; }
 </style>
 </head>
 <body data-grade="low" data-theme="light">
@@ -1119,7 +1301,7 @@ body[data-grade="high"] .g-high { display: block; }
     </div>
     <div class="topbar-actions">
       <button id="btnPrintGuide" class="icon-btn icon-only" type="button" aria-label="인쇄 안내 보기" title="인쇄 안내" aria-haspopup="dialog" aria-expanded="false">
-        <span class="printer-emoji" aria-hidden="true">🖨️</span>
+        <svg class="printer-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
       </button>
       <button id="btnTheme" class="icon-btn" type="button" aria-label="화면 테마 전환">
         <svg class="glyph" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" aria-hidden="true"><use id="themeGlyph" href="#glyph-moon" xlink:href="#glyph-moon"></use></svg>
@@ -1157,7 +1339,7 @@ body[data-grade="high"] .g-high { display: block; }
 <div id="printModal" class="print-modal">
   <div class="print-modal-box" role="dialog" aria-modal="true" aria-labelledby="printModalTitle" aria-describedby="printModalDesc">
     <div class="print-modal-head">
-      <span class="print-modal-icon" aria-hidden="true">🖨️</span>
+      <svg class="print-modal-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
       <h2 id="printModalTitle" class="print-modal-title">인쇄 안내 · A3 가로 2쪽(4면 양면 인쇄용)</h2>
     </div>
     <p id="printModalDesc" class="print-modal-text">인쇄 설정: A3 가로 · 양면 인쇄 · 짧은 쪽 넘김으로 출력 후 반으로 접으면 A4 4면 신문이 돼요.</p>
@@ -1197,19 +1379,16 @@ function safeRemove(storeName, key) {
 
 function setClass(el, cls, on) {
   if (!el) return;
-  var clsList = el.classList;
-  if (clsList && clsList.add && clsList.remove) {
-    if (on) clsList.add(cls);
-    else clsList.remove(cls);
-    return;
+  var cur = "";
+  try { cur = el.className; } catch (e) { cur = ""; }
+  if (typeof cur !== "string") cur = (cur && cur.baseVal) ? cur.baseVal : "";
+  var parts = cur.replace(/^\s+|\s+$/g, "").split(/\s+/);
+  var out = [];
+  for (var i = 0; i < parts.length; i++) {
+    if (parts[i] && parts[i] !== cls) out.push(parts[i]);
   }
-  var cur = " " + (el.className || "") + " ";
-  var has = cur.indexOf(" " + cls + " ") >= 0;
-  if (on && !has) {
-    el.className = (el.className ? el.className + " " : "") + cls;
-  } else if (!on && has) {
-    el.className = cur.replace(" " + cls + " ", " ").replace(/^\s+|\s+$/g, "").replace(/\s+/g, " ");
-  }
+  if (on) out.push(cls);
+  el.className = out.join(" ");
 }
 
 var state = {
@@ -1236,8 +1415,18 @@ function setUseHref(useEl, target) {
 }
 
 function applyThemeAndGrade() {
-  document.body.setAttribute("data-grade", state.grade);
-  document.body.setAttribute("data-theme", state.theme);
+  var isDark = state.theme === "dark";
+  var isHigh = state.grade === "high";
+  var htmlEl = document.documentElement;
+  var bodyEl = document.body;
+  // iOS 9.3.5 Safari 9.1: toggle plain class names (CSS vars re-resolve unreliably)
+  setClass(htmlEl, "theme-dark", isDark);
+  setClass(htmlEl, "grade-high", isHigh);
+  setClass(bodyEl, "theme-dark", isDark);
+  setClass(bodyEl, "grade-high", isHigh);
+  // Keep data attributes in sync for debugging / tests
+  bodyEl.setAttribute("data-theme", state.theme);
+  bodyEl.setAttribute("data-grade", state.grade);
   setClass(document.getElementById("btnLow"), "active", state.grade === "low");
   setClass(document.getElementById("btnHigh"), "active", state.grade === "high");
   setUseHref(document.getElementById("themeGlyph"), state.theme === "dark" ? "#glyph-sun" : "#glyph-moon");
@@ -1306,7 +1495,7 @@ function renderPage1(issue) {
   return banner +
     '<div class="wx-bar">' +
       '<div class="wx-icon">' +
-        svgUse("glyph", "width:24px;height:24px;color:var(--accent);", "#glyph-" + wxGlyph(wx.icon)) +
+        svgUse("glyph", "", "#glyph-" + wxGlyph(wx.icon)) +
       '</div>' +
       '<div style="min-width:0;">' +
         '<p class="wx-main">울산 동구 ' + escapeHtml(wx.summary) + ' · ' + wx.low + '°C / ' + wx.high + '°C (강수 ' + wx.precip + '%)</p>' +
@@ -1330,19 +1519,19 @@ function renderPage2(issue) {
     '<div class="card soft">' +
       '<div class="big-word">' + escapeHtml(pv.title) + '</div>' +
       '<p style="margin:0 0 6px;"><strong>뜻:</strong> ' + escapeHtml(meaning) + '</p>' +
-      '<p style="margin:0;color:var(--muted);font-size:14px;"><strong>예문:</strong> ' + escapeHtml(pv.example) + '</p>' +
+      '<p class="txt-muted" style="margin:0;font-size:14px;"><strong>예문:</strong> ' + escapeHtml(pv.example) + '</p>' +
     '</div>' +
 
     '<div class="sec-head"><h2>우리말 사전</h2><span class="meta">곱고 예쁜 순우리말</span></div>' +
     '<div class="card">' +
       '<div class="uk-word">' + escapeHtml(uk.word) + '</div>' +
       '<p style="margin:0 0 4px;">' + escapeHtml(uk.meaning) + '</p>' +
-      '<p style="margin:0;color:var(--muted);font-size:14px;"><strong>예문:</strong> ' + escapeHtml(uk.example) + '</p>' +
+      '<p class="txt-muted" style="margin:0;font-size:14px;"><strong>예문:</strong> ' + escapeHtml(uk.example) + '</p>' +
     '</div>' +
 
     '<div class="sec-head"><h2>한자 따라 쓰기</h2><span class="meta">' + escapeHtml(hj.meaning) + ' (' + escapeHtml(hj.reading) + ')</span></div>' +
     '<div class="card">' +
-      '<div style="font-size:13px;color:var(--muted);margin-bottom:4px;">활용 낱말: ' + escapeHtml(hj.words) + '</div>' +
+      '<div class="txt-muted" style="font-size:13px;margin-bottom:4px;">활용 낱말: ' + escapeHtml(hj.words) + '</div>' +
       '<div class="hanja-row">' +
         '<div class="hanja-box"><span>' + escapeHtml(hj.chars) + '</span></div>' +
         '<div class="hanja-box guide"><span>' + escapeHtml(hj.chars) + '</span></div>' +
@@ -1358,8 +1547,8 @@ function renderPage2(issue) {
     '<div class="sec-head"><h2>영어 한 마디</h2><span class="meta">4선 따라 쓰기</span></div>' +
     '<div class="card">' +
       '<div class="en-phrase">' + escapeHtml(en.phrase) + '</div>' +
-      '<div style="font-size:14px;color:var(--accent);font-weight:700;">[' + escapeHtml(en.pron) + ']</div>' +
-      '<p style="margin:4px 0 0;font-size:14px;color:var(--muted);">' + escapeHtml(en.meaning) + ' — ' + escapeHtml(en.note) + '</p>' +
+      '<div class="txt-accent" style="font-size:14px;font-weight:700;">[' + escapeHtml(en.pron) + ']</div>' +
+      '<p class="txt-muted" style="margin:4px 0 0;font-size:14px;">' + escapeHtml(en.meaning) + ' — ' + escapeHtml(en.note) + '</p>' +
       '<div class="en-staff">' +
         '<div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="l4"></div>' +
         '<div class="ghost">' + escapeHtml(en.phrase) + '</div>' +
@@ -1368,7 +1557,7 @@ function renderPage2(issue) {
 
     '<div class="sec-head"><h2>신기한 과학·역사 상식</h2></div>' +
     '<div class="card">' +
-      '<h3 style="font-family:var(--font-title);font-size:17px;margin:0 0 6px;color:var(--accent);">' + escapeHtml(tr.title) + '</h3>' +
+      '<h3 class="font-title txt-accent" style="font-size:17px;margin:0 0 6px;">' + escapeHtml(tr.title) + '</h3>' +
       '<p style="margin:0 0 8px;">' + escapeHtml(trBody) + '</p>' +
       '<div class="note-line">출처: ' + escapeHtml(tr.source) + '</div>' +
     '</div>';
@@ -1472,12 +1661,12 @@ function renderPage3(issue) {
   } else if (p3.kind === "book_talk") {
     body = '<div class="sec-head"><h2>' + escapeHtml(p3.title) + '</h2></div>' +
       '<div class="card soft">' +
-        '<strong style="font-size:16px;color:var(--accent);display:block;margin-bottom:6px;">' + escapeHtml(p3.book_title) + '</strong>' +
+        '<strong class="txt-accent" style="font-size:16px;display:block;margin-bottom:6px;">' + escapeHtml(p3.book_title) + '</strong>' +
         '<p style="margin:0;line-height:1.68;">' + escapeHtml(p3.book_summary) + '</p>' +
       '</div>' +
       '<div class="card">' +
         '<strong style="font-size:14px;display:block;margin-bottom:4px;">생각 나누기 질문</strong>' +
-        '<p style="margin:0;color:var(--muted);">' + escapeHtml(p3.think_prompt) + '</p>' +
+        '<p class="txt-muted" style="margin:0;">' + escapeHtml(p3.think_prompt) + '</p>' +
       '</div>';
   }
   return body + renderQuizzes(p3.quizzes);
@@ -1570,7 +1759,7 @@ function renderPage4(issue) {
     '<div class="sec-head"><h2>오늘의 위인 명언</h2></div>' +
     '<div class="card soft">' +
       '<p class="quote-box">“' + escapeHtml(qt.text) + '”</p>' +
-      '<div style="text-align:right;font-size:13px;color:var(--muted);">— ' + escapeHtml(qt.author) + ' (' + escapeHtml(qt.source) + ')</div>' +
+      '<div class="txt-muted" style="text-align:right;font-size:13px;">— ' + escapeHtml(qt.author) + ' (' + escapeHtml(qt.source) + ')</div>' +
     '</div>' +
 
     '<div class="sec-head"><h2>오늘의 급식 & 일정</h2></div>' +
@@ -1586,6 +1775,11 @@ function renderPage4(issue) {
     '</div>';
 }
 
+function accentColorForState() {
+  if (state.theme === "dark") return state.grade === "high" ? "#60A5FA" : "#FB8500";
+  return state.grade === "high" ? "#1D4ED8" : "#C2410C";
+}
+
 function initTraceCanvas() {
   var cv = document.getElementById("hanjaCanvas");
   if (!cv) return;
@@ -1599,16 +1793,7 @@ function initTraceCanvas() {
   ctx.lineWidth = 4;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  var accent = "";
-  try { accent = getComputedStyle(document.body).getPropertyValue("--accent"); } catch (e) {}
-  accent = (accent || "").trim();
-  if (!accent) {
-    try {
-      var mast = document.querySelector(".masthead");
-      if (mast) accent = getComputedStyle(mast).backgroundColor;
-    } catch (e2) {}
-  }
-  ctx.strokeStyle = accent || "#E85D04";
+  ctx.strokeStyle = accentColorForState();
   var drawing = false;
   function pos(e) {
     var r = cv.getBoundingClientRect();
