@@ -105,6 +105,16 @@ body {
 .topbar .seg { margin-right: 8px; }
 .topbar .seg,
 .topbar .icon-btn { margin-bottom: 4px; }
+.topbar-actions {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-left: auto;
+  margin-bottom: 4px;
+}
+.topbar-actions .icon-btn { margin-bottom: 0; }
+.topbar-actions > * + * { margin-left: 6px; }
 .seg {
   display: -webkit-inline-flex;
   display: inline-flex;
@@ -152,6 +162,21 @@ body {
   cursor: pointer;
 }
 .icon-btn .glyph { margin-right: 5px; }
+.icon-btn.icon-only {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+.icon-btn.icon-only .glyph { margin-right: 0; }
+.printer-emoji {
+  display: block;
+  font-size: 20px;
+  line-height: 1;
+}
 .icon-btn:active, .seg button:active, .day-chip:active, .page-tab:active, .btn:active {
   -webkit-transform: scale(0.97);
   transform: scale(0.97);
@@ -162,6 +187,13 @@ body {
   display: inline-block;
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
+}
+@media (max-width: 374px) {
+  .topbar .seg { margin-right: 3px; }
+  .seg button { padding: 0 8px; }
+  .icon-btn { padding: 0 8px; }
+  .topbar-actions > * + * { margin-left: 5px; }
+  .icon-btn.icon-only { padding: 0; }
 }
 
 /* Masthead */
@@ -892,28 +924,85 @@ body[data-grade="high"] .g-high { display: block; }
   border-color: var(--accent);
   color: var(--accent-ink);
 }
-.pdf-bar {
-  margin-top: 16px;
-  padding: 14px;
-  border-radius: 12px;
-  border: 1.5px solid var(--line);
+
+/* Print guide modal */
+.print-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  background: rgba(28, 25, 23, 0.58);
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+.print-modal.open {
+  display: -webkit-flex;
+  display: flex;
+}
+.print-modal-box {
+  width: 100%;
+  max-width: 380px;
+  max-height: 86%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 16px 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  text-align: left;
+}
+.print-modal-head {
   display: -webkit-flex;
   display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  margin-bottom: 10px;
 }
-.pdf-bar > * + * { margin-top: 8px; }
-.pdf-bar .row {
+.print-modal-icon {
+  font-size: 22px;
+  line-height: 1.2;
+  margin-right: 8px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+.print-modal-title {
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0;
+  word-break: keep-all;
+}
+.print-modal-text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 0 0 14px;
+  word-break: keep-all;
+}
+.print-modal-actions {
   display: -webkit-flex;
   display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end;
 }
-.pdf-bar .row > * + * { margin-left: 8px; }
-.pdf-bar small {
-  font-size: 12px;
-  color: var(--muted);
+.print-modal-close {
+  min-height: 44px;
+  min-width: 88px;
+  padding: 0 18px;
+  font-size: 14px;
 }
 
 .cw-ans-mini {
@@ -1028,10 +1117,15 @@ body[data-grade="high"] .g-high { display: block; }
       <button id="btnLow" type="button">초등 저학년</button>
       <button id="btnHigh" type="button">초등 고학년</button>
     </div>
-    <button id="btnTheme" class="icon-btn" type="button" aria-label="화면 테마 전환">
-      <svg class="glyph" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" aria-hidden="true"><use id="themeGlyph" href="#glyph-moon" xlink:href="#glyph-moon"></use></svg>
-      <span id="themeLabel">다크모드</span>
-    </button>
+    <div class="topbar-actions">
+      <button id="btnPrintGuide" class="icon-btn icon-only" type="button" aria-label="인쇄 안내 보기" title="인쇄 안내" aria-haspopup="dialog" aria-expanded="false">
+        <span class="printer-emoji" aria-hidden="true">🖨️</span>
+      </button>
+      <button id="btnTheme" class="icon-btn" type="button" aria-label="화면 테마 전환">
+        <svg class="glyph" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" aria-hidden="true"><use id="themeGlyph" href="#glyph-moon" xlink:href="#glyph-moon"></use></svg>
+        <span id="themeLabel">다크모드</span>
+      </button>
+    </div>
   </div>
 
   <header class="masthead">
@@ -1058,10 +1152,19 @@ body[data-grade="high"] .g-high { display: block; }
   <section class="static-links" data-issue-idx="0" data-page="3" style="display:none;" aria-label="웹툰 원본 바로가기"><div class="sl-head">웹툰 원본 바로가기</div><a class="static-link-btn" href="https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12610" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>일상 에피소드 · 새 건데 다 버린다고?</strong><small>국가환경교육센터 &#x27;자원순환&#x27; (공공누리 제1유형)</small></span><span class="sl-arrow">원본 보기 ↗</span></a></section>
   <section class="static-links" data-issue-idx="1" data-page="3" style="display:none;" aria-label="웹툰 원본 바로가기"><div class="sl-head">웹툰 원본 바로가기</div><a class="static-link-btn" href="https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12602" target="_blank" rel="noopener noreferrer"><span class="sl-body"><strong>과학 웹툰 · 깨끗한 물이 아파요!</strong><small>국가환경교육센터 &#x27;세계 물의 날&#x27; (공공누리 제1유형)</small></span><span class="sl-arrow">원본 보기 ↗</span></a></section>
 
-  <section class="pdf-bar" aria-label="인쇄 안내">
-    <strong style="font-size:14.5px;">인쇄 안내 · A3 가로 2쪽(4면 양면 인쇄용)</strong>
-    <small>인쇄 설정: A3 가로 · 양면 인쇄 · 짧은 쪽 넘김으로 출력 후 반으로 접으면 A4 4면 신문이 돼요.</small>
-  </section>
+</div>
+
+<div id="printModal" class="print-modal">
+  <div class="print-modal-box" role="dialog" aria-modal="true" aria-labelledby="printModalTitle" aria-describedby="printModalDesc">
+    <div class="print-modal-head">
+      <span class="print-modal-icon" aria-hidden="true">🖨️</span>
+      <h2 id="printModalTitle" class="print-modal-title">인쇄 안내 · A3 가로 2쪽(4면 양면 인쇄용)</h2>
+    </div>
+    <p id="printModalDesc" class="print-modal-text">인쇄 설정: A3 가로 · 양면 인쇄 · 짧은 쪽 넘김으로 출력 후 반으로 접으면 A4 4면 신문이 돼요.</p>
+    <div class="print-modal-actions">
+      <button id="btnPrintClose" class="btn primary print-modal-close" type="button">닫기</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1650,6 +1753,56 @@ bindClick(document.getElementById("btnTheme"), function () {
   safeSet("localStorage", "news_theme", state.theme);
   render();
 });
+// Print guide modal
+var printModal = document.getElementById("printModal");
+var btnPrintGuide = document.getElementById("btnPrintGuide");
+var btnPrintClose = document.getElementById("btnPrintClose");
+var printModalOpen = false;
+var printModalReturnFocus = null;
+
+function openPrintModal() {
+  if (!printModal) return;
+  printModalReturnFocus = document.activeElement;
+  setClass(printModal, "open", true);
+  printModalOpen = true;
+  if (btnPrintGuide) btnPrintGuide.setAttribute("aria-expanded", "true");
+  if (btnPrintClose) {
+    try { btnPrintClose.focus(); } catch (e) {}
+  }
+}
+
+function closePrintModal() {
+  if (!printModal || !printModalOpen) return;
+  setClass(printModal, "open", false);
+  printModalOpen = false;
+  if (btnPrintGuide) btnPrintGuide.setAttribute("aria-expanded", "false");
+  var target = printModalReturnFocus || btnPrintGuide;
+  if (target && target.focus) {
+    try { target.focus(); } catch (e2) {}
+  }
+}
+
+bindClick(btnPrintGuide, openPrintModal);
+bindClick(btnPrintClose, closePrintModal);
+if (printModal) {
+  printModal.addEventListener("click", function (e) {
+    if (e.target === printModal) closePrintModal();
+  });
+}
+document.addEventListener("keydown", function (e) {
+  if (!printModalOpen) return;
+  var key = e.key || "";
+  var code = e.keyCode || e.which || 0;
+  if (key === "Escape" || key === "Esc" || code === 27) {
+    closePrintModal();
+  } else if (key === "Tab" || code === 9) {
+    if (btnPrintClose) {
+      try { btnPrintClose.focus(); } catch (e2) {}
+    }
+    if (e.preventDefault) e.preventDefault();
+  }
+});
+
 var pageTabBtns = document.querySelectorAll(".page-tab");
 for (var pt = 0; pt < pageTabBtns.length; pt++) {
   (function (btn) {
