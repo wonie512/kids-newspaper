@@ -1657,16 +1657,52 @@ function setClass(el, cls, on) {
   el.className = out.join(" ");
 }
 
+function pad2(n) {
+  return (n < 10 ? "0" : "") + n;
+}
+
+// 기기 로컬 시간 기준 오늘 날짜 YYYY-MM-DD (iOS 9 ES5-safe)
+function todayDateStr() {
+  var d = new Date();
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+}
+
+// 오늘 날짜와 같은 호 → 없으면 오늘 이전 날짜 중 가장 최근 호 → 그보다 이르면 첫 호(0)
+function findIssueIdxForDate(dateStr) {
+  var issues = DATA.issues;
+  var i, best = -1, bestDate = "";
+  for (i = 0; i < issues.length; i++) {
+    if (issues[i].date === dateStr) return i;
+  }
+  for (i = 0; i < issues.length; i++) {
+    if (issues[i].date < dateStr && (best < 0 || issues[i].date > bestDate)) {
+      best = i;
+      bestDate = issues[i].date;
+    }
+  }
+  return best < 0 ? 0 : best;
+}
+
+var todayStr = todayDateStr();
+var sessionDay = safeGet("sessionStorage", "news_session_day");
+// 처음 열었거나 날짜가 바뀌어 열었으면 오늘 호(1면)로 자동 전환. 같은 날 새로고침은 보던 호·면 유지.
+var autoPickToday = sessionDay !== todayStr;
+
 var state = {
   grade: safeGet("localStorage", "news_grade") || "low",
   theme: safeGet("localStorage", "news_theme") || ((window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"),
-  issueIdx: Number(safeGet("sessionStorage", "news_issue_idx") || 0),
-  page: Number(safeGet("sessionStorage", "news_page") || 1)
+  issueIdx: autoPickToday ? findIssueIdxForDate(todayStr) : Number(safeGet("sessionStorage", "news_issue_idx") || 0),
+  page: autoPickToday ? 1 : Number(safeGet("sessionStorage", "news_page") || 1)
 };
 if (state.grade !== "low" && state.grade !== "high") state.grade = "low";
 if (state.theme !== "dark" && state.theme !== "light") state.theme = "light";
 if (isNaN(state.issueIdx) || state.issueIdx < 0 || state.issueIdx >= DATA.issues.length) state.issueIdx = 0;
 if (isNaN(state.page) || state.page < 1 || state.page > 4) state.page = 1;
+if (autoPickToday) {
+  safeSet("sessionStorage", "news_session_day", todayStr);
+  safeSet("sessionStorage", "news_issue_idx", String(state.issueIdx));
+  safeSet("sessionStorage", "news_page", String(state.page));
+}
 
 var XLINK_NS = "http://www.w3.org/1999/xlink";
 
